@@ -27,22 +27,7 @@ In financial markets, once a trade is executed it enters a post-trade lifecycle 
 
 Typical post-trade workflow:
 
-Trade Execution
-      │
-      ▼
-Trade Capture (Internal System)
-      │
-      ▼
-Position Tracking
-      │
-      ▼
-PnL Calculation
-      │
-      ▼
-Broker / Counterparty Reconciliation
-      │
-      ▼
-Break Investigation & Resolution
+Trade Execution => Trade Capture (Internal System) => Position Tracking => PnL Calculation => Broker / Counterparty Reconciliation => Break Investigation & Resolution
 
 Operations teams are responsible for ensuring that:
 
@@ -97,25 +82,7 @@ These discrepancies allow the reconciliation workflow to detect and classify bre
 
 The project implements a simplified data processing pipeline that mirrors operational trade workflows.
 
-Internal Trade Data
-        │
-        ▼
-Trade Data Ingestion
-        │
-        ▼
-Position Tracking
-        │
-        ▼
-PnL Calculation
-        │
-        ▼
-Trade Reconciliation
-        │
-        ▼
-Break Classification
-        │
-        ▼
-Exception Reporting
+Internal Trade Data => Trade Data Ingestion => Position Tracking => PnL Calculation => Trade Reconciliation => Break Classification => Exception Reporting
 
 The pipeline is executed through an automated script:
 
