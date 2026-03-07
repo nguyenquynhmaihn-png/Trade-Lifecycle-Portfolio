@@ -5,17 +5,17 @@ This project simulates a simplified post-trade lifecycle workflow commonly found
 
 Using Python and pandas, the project processes simulated trading data to replicate core operational tasks including:
 
-trade ingestion and data validation
+* trade ingestion and data validation
 
-position tracking
+* position tracking
 
-profit and loss (PnL) calculation
+* profit and loss (PnL) calculation
 
-reconciliation between internal trade records and broker confirmations
+* reconciliation between internal trade records and broker confirmations
 
-identification and classification of reconciliation breaks
+* identification and classification of reconciliation breaks
 
-generation of automated exception reports
+* generation of automated exception reports
 
 The objective is to demonstrate how Python can automate reconciliation workflows traditionally handled in spreadsheets, improving efficiency, scalability, and the speed of investigating discrepancies.
 
@@ -46,19 +46,19 @@ Break Investigation & Resolution
 
 Operations teams are responsible for ensuring that:
 
-internal trade records are accurate
+- internal trade records are accurate
 
-broker confirmations match internal systems
+- broker confirmations match internal systems
 
-discrepancies are detected and investigated quickly
+- discrepancies are detected and investigated quickly
 
 Reconciliation is therefore a critical control function, helping firms detect issues such as:
 
-missing broker confirmations
+- missing broker confirmations
 
-incorrect prices or quantities
+- incorrect prices or quantities
 
-trade booking errors
+- trade booking errors
 
 This project replicates this workflow using Python-based automation.
 
@@ -74,13 +74,14 @@ Contains 1,200 simulated internal trades.
 Fields include:
 
 Field	Description
-trade_id	unique trade identifier
-symbol	traded instrument
-side	BUY / SELL
-quantity	trade size
-price	execution price
+* trade_id	unique trade identifier
+* symbol	traded instrument
+* side	BUY / SELL
+* quantity	trade size
+* price	execution price
+
 Broker Trade Records
-broker_trades_dataset_v2.csv
+broker_trades_dataset.csv
 
 Contains 1,150 broker-reported trades.
 
@@ -122,32 +123,33 @@ python run_pipeline.py
 
 This script performs the full workflow:
 
-load trade datasets
++ load trade datasets
 
-reconcile internal and broker records
++ reconcile internal and broker records
 
-detect discrepancies
++ detect discrepancies
 
-classify reconciliation breaks
++ classify reconciliation breaks
 
-generate investigation reports
++ generate investigation reports
 
 Output reports are automatically written to the reports/ directory.
 
 5. Key Components
-Trade Data Processing (Python / pandas)
 
-The project uses pandas DataFrames to perform trade data transformations, joins, and calculations.
+- Trade Data Processing (Python / pandas)
+
+- The project uses pandas DataFrames to perform trade data transformations, joins, and calculations.
 
 Key operations include:
 
-data ingestion from CSV files
+- data ingestion from CSV files
 
-merging internal and broker trade datasets
+- merging internal and broker trade datasets
 
-row-level comparison of price and trade records
+- row-level comparison of price and trade records
 
-break classification logic
+- break classification logic
 
 Reconciliation Engine
 
@@ -155,13 +157,9 @@ The reconciliation engine compares internal trade records against broker-reporte
 
 It identifies two main types of breaks:
 
-Price Mismatch
+* Price Mismatch (internal price ≠ broker price)
 
-internal price ≠ broker price
-
-Missing Broker Trade
-
-trade exists internally but not in broker dataset
+* Missing Broker Trade (trade exists internally but not in broker dataset)
 
 Detected breaks are stored in an exception report for further investigation.
 
@@ -177,30 +175,11 @@ Break classification enables operations teams to prioritize investigation workfl
 
 Automated Exception Reporting
 
-The pipeline generates two automated outputs:
+The pipeline generates three automated outputs:
 
-reports/reconciliation_report.csv
-
-Detailed break report containing:
-
-trade_id
-
-internal vs broker values
-
-break_type
-
-investigation_status
-
-and
-
-reports/break_summary.csv
-
-Summary of break counts by category.
-
-Example output:
-
-PRICE_MISMATCH    50
-MISSING_BROKER    30
+- reports/daily_trading_report.csv
+- reports/reconciliation_breaks_with_summary.csv
+- reports/dashboard.csv
 
 This replicates the exception reporting process used by trading operations teams.
 
@@ -216,11 +195,11 @@ MISSING_BROKER	30
 
 These reports enable operations teams to:
 
-quickly identify problematic trades
+- quickly identify problematic trades
 
-prioritize investigation efforts
+- prioritize investigation efforts
 
-resolve discrepancies between internal and external systems
+- resolve discrepancies between internal and external systems
 
 By automating reconciliation checks using Python, the workflow reduces reliance on manual spreadsheet-based comparisons, improving both efficiency and scalability when processing large volumes of trade data.
 
@@ -228,34 +207,14 @@ By automating reconciliation checks using Python, the workflow reduces reliance 
 
 Potential enhancements to extend this project include:
 
-Larger Trade Datasets
+- Larger Trade Datasets: Simulate higher trading volumes (e.g., 10,000+ trades) to better reflect real-world reconciliation workloads.
 
-Simulate higher trading volumes (e.g., 10,000+ trades) to better reflect real-world reconciliation workloads.
+- Additional Break Types
 
-Additional Break Types
+- Extend reconciliation logic to detect: quantity mismatches, duplicate trades, incorrect trade sides
 
-Extend reconciliation logic to detect:
+- Visualization & Reporting: Add data visualization for operational monitoring, such as: reconciliation break distribution, PnL by instrument, investigation progress tracking
 
-quantity mismatches
+- Dashboard Integration: Build a lightweight dashboard (e.g., using Streamlit) to visualize reconciliation results and exception reports.
 
-duplicate trades
-
-incorrect trade sides
-
-Visualization & Reporting
-
-Add data visualization for operational monitoring, such as:
-
-reconciliation break distribution
-
-PnL by instrument
-
-investigation progress tracking
-
-Dashboard Integration
-
-Build a lightweight dashboard (e.g., using Streamlit) to visualize reconciliation results and exception reports.
-
-Scheduling / Automation
-
-Integrate the pipeline with scheduling tools to simulate daily reconciliation runs, similar to operational batch workflows.
+- Scheduling / Automation: Integrate the pipeline with scheduling tools to simulate daily reconciliation runs, similar to operational batch workflows.
