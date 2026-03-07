@@ -4,6 +4,10 @@
 
 This portfolio simulates a **full trading operations workflow**, showing that I understand **trade lifecycle, PnL, position tracking, reconciliation, and automation tasks** that a trading operations analyst performs.  
 
+Simulated dataset includes 1,200 internal trades and 1,170 broker trades.
+Injected reconciliation breaks:
+- 50 price mismatches
+- 30 missing broker trades
 **Key focus:**
 
 - Understanding **logic behind each workflow step**
